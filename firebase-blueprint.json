@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator marker document granted by the supervisor.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "email": { "type": "string", "description": "Email address of the admin." },
+        "grantedBy": { "type": "string", "description": "UID of the granting supervisor." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when granted." }
+      },
+      "required": ["userId", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered user profile and live presence state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID." },
+        "name": { "type": "string", "description": "Display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User role." },
+        "online": { "type": "boolean", "description": "Live online presence flag." },
+        "lastLogin": { "type": "string", "format": "date-time", "description": "Server timestamp of last sign-in." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["userId", "name", "email", "role", "online", "lastLogin", "createdAt", "updatedAt"]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Doctor directory entry with specialty, availability, and weekly schedule.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Doctor full name." },
+        "specialty": { "type": "string", "description": "Medical specialty." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "bio": { "type": "string", "description": "Clinical background summary." },
+        "experienceYears": { "type": "integer", "description": "Years of practice." },
+        "avatarUrl": { "type": "string", "description": "Optional avatar image URL." },
+        "clinicAddress": { "type": "string", "description": "Clinic street address." },
+        "active": { "type": "boolean", "description": "Whether the doctor is currently accepting bookings." },
+        "slotDurationMin": { "type": "integer", "description": "Slot duration in minutes." },
+        "schedule": { "type": "object", "description": "Map of weekday key to list of start/end time ranges." },
+        "daysOff": { "type": "array", "description": "List of YYYY-MM-DD off dates." },
+        "timezone": { "type": "string", "description": "IANA timezone identifier." },
+        "consultationFeeMinor": { "type": "integer", "description": "Consultation fee in minor currency units." },
+        "currency": { "type": "string", "description": "Currency code (e.g. TND)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["name", "specialty", "phone", "bio", "experienceYears", "avatarUrl", "clinicAddress", "active", "slotDurationMin", "schedule", "daysOff", "timezone", "consultationFeeMinor", "currency", "createdAt", "updatedAt"]
+    },
+    "BookedSlot": {
+      "title": "BookedSlot",
+      "description": "Atomic slot lock preventing double booking for a doctor at a specific UTC slot key.",
+      "type": "object",
+      "properties": {
+        "doctorId": { "type": "string", "description": "Doctor document ID." },
+        "userId": { "type": "string", "description": "Patient UID who holds the slot." },
+        "appointmentId": { "type": "string", "description": "Linked appointment document ID." },
+        "startAt": { "type": "string", "format": "date-time", "description": "Appointment start timestamp." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when locked." }
+      },
+      "required": ["doctorId", "userId", "appointmentId", "startAt", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment booking record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Patient Firebase Auth UID." },
+        "patientName": { "type": "string", "description": "Patient display name." },
+        "patientEmail": { "type": "string", "description": "Patient email address." },
+        "doctorId": { "type": "string", "description": "Doctor document ID." },
+        "doctorName": { "type": "string", "description": "Denormalized doctor name." },
+        "specialty": { "type": "string", "description": "Denormalized doctor specialty." },
+        "date": { "type": "string", "format": "date-time", "description": "Appointment start timestamp." },
+        "durationMin": { "type": "integer", "description": "Appointment duration in minutes." },
+        "endAt": { "type": "string", "format": "date-time", "description": "Appointment end timestamp." },
+        "status": { "type": "string", "enum": ["confirmed", "completed", "cancelled", "no_show"], "description": "Appointment status." },
+        "reason": { "type": "string", "description": "Optional reason for visit." },
+        "lockId": { "type": "string", "description": "Slot lock ID (yyyyMMddHHmm in UTC)." },
+        "amountMinor": { "type": "integer", "description": "Fee amount in minor units." },
+        "currency": { "type": "string", "description": "Currency code." },
+        "cancelledBy": { "type": "string", "description": "Optional UID of user who cancelled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when booked." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated." }
+      },
+      "required": ["userId", "patientName", "patientEmail", "doctorId", "doctorName", "specialty", "date", "durationMin", "endAt", "status", "reason", "lockId", "amountMinor", "currency", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted administrator registry."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and online presence."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/Doctor" },
+      "description": "Doctor directory and schedules."
+    },
+    "/doctors/{doctorId}/bookedSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/BookedSlot" },
+      "description": "Doctor slot locks for atomic double-booking prevention."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient appointments."
+    }
+  }
+}
