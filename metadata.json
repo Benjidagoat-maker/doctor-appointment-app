@@ -1,0 +1,8 @@
+{
+  "name": "Doctor Care",
+  "description": "Find doctors, view availability, book and manage appointments, and administer clinic schedules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
