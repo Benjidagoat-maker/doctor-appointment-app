@@ -128,7 +128,7 @@ class AdminController extends ChangeNotifier {
     _notifySafe();
   }
 
-  Future<bool> addDoctor({
+  Future<String?> addDoctor({
     required String name,
     required String specialty,
     required String phone,
@@ -136,11 +136,12 @@ class AdminController extends ChangeNotifier {
     required String bio,
     required String avatarUrl,
   }) async {
-    if (_isSubmitting) return false;
+    if (_isSubmitting) return 'Submission already in progress.';
     final cleanName = name.trim();
     if (cleanName.isEmpty) {
-      _emitMessage('Doctor name is required.', isError: true);
-      return false;
+      const msg = 'Doctor name is required.';
+      _emitMessage(msg, isError: true);
+      return msg;
     }
 
     _isSubmitting = true;
@@ -157,10 +158,11 @@ class AdminController extends ChangeNotifier {
       );
       await _repository.addDoctor(doctor);
       _emitMessage('$cleanName added to $specialty directory.');
-      return true;
+      return null;
     } catch (e) {
-      _emitMessage(describeError(e), isError: true);
-      return false;
+      final msg = describeError(e);
+      _emitMessage(msg, isError: true);
+      return msg;
     } finally {
       _isSubmitting = false;
       _notifySafe();
@@ -186,14 +188,14 @@ class AdminController extends ChangeNotifier {
     }
   }
 
-  Future<bool> createAdminAppointment({
+  Future<String?> createAdminAppointment({
     required DoctorModel doctor,
     required String patientName,
     required String patientEmail,
     required int slotMillis,
     required String reason,
   }) async {
-    if (_isSubmitting) return false;
+    if (_isSubmitting) return 'Submission already in progress.';
     _isSubmitting = true;
     _notifySafe();
     try {
@@ -205,10 +207,11 @@ class AdminController extends ChangeNotifier {
         reason: reason,
       );
       _emitMessage('Appointment booked for $patientName.');
-      return true;
+      return null;
     } catch (e) {
-      _emitMessage(describeError(e), isError: true);
-      return false;
+      final msg = describeError(e);
+      _emitMessage(msg, isError: true);
+      return msg;
     } finally {
       _isSubmitting = false;
       _notifySafe();
@@ -264,8 +267,8 @@ class AdminController extends ChangeNotifier {
     }
   }
 
-  Future<bool> grantAdminByEmail(String email) async {
-    if (_isSubmitting) return false;
+  Future<String?> grantAdminByEmail(String email) async {
+    if (_isSubmitting) return 'Submission already in progress.';
     _isSubmitting = true;
     _notifySafe();
     try {
@@ -273,10 +276,11 @@ class AdminController extends ChangeNotifier {
       final label =
           promoted.name.trim().isNotEmpty ? promoted.name : promoted.email;
       _emitMessage('$label is now an admin.');
-      return true;
+      return null;
     } catch (e) {
-      _emitMessage(describeError(e), isError: true);
-      return false;
+      final msg = describeError(e);
+      _emitMessage(msg, isError: true);
+      return msg;
     } finally {
       _isSubmitting = false;
       _notifySafe();

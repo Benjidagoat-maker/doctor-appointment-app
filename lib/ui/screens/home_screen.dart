@@ -254,11 +254,12 @@ class _HomeScreenState extends State<HomeScreen> {
                               vertical: 6,
                             ),
                             decoration: ShapeDecoration(
-                              shape: const StadiumBorder(),
-                              color: palette.glassActivePillBg,
-                              side: BorderSide(
-                                color: palette.glassActivePillBorder,
+                              shape: StadiumBorder(
+                                side: BorderSide(
+                                  color: palette.glassActivePillBorder,
+                                ),
                               ),
+                              color: palette.glassActivePillBg,
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

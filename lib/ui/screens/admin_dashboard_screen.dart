@@ -337,11 +337,12 @@ class _AdminTopHeader extends StatelessWidget {
                           vertical: 2,
                         ),
                         decoration: ShapeDecoration(
-                          shape: const StadiumBorder(),
-                          color: palette.adminAccent.withValues(alpha: 0.14),
-                          side: BorderSide(
-                            color: palette.adminAccent.withValues(alpha: 0.35),
+                          shape: StadiumBorder(
+                            side: BorderSide(
+                              color: palette.adminAccent.withValues(alpha: 0.35),
+                            ),
                           ),
+                          color: palette.adminAccent.withValues(alpha: 0.14),
                         ),
                         child: Text(
                           isSupervisor ? 'SUPERVISOR' : 'ADMIN',
@@ -369,11 +370,12 @@ class _AdminTopHeader extends StatelessWidget {
             const SizedBox(width: 8),
             Container(
               decoration: ShapeDecoration(
-                shape: const CircleBorder(),
-                color: palette.danger.withValues(alpha: 0.10),
-                side: BorderSide(
-                  color: palette.danger.withValues(alpha: 0.28),
+                shape: CircleBorder(
+                  side: BorderSide(
+                    color: palette.danger.withValues(alpha: 0.28),
+                  ),
                 ),
+                color: palette.danger.withValues(alpha: 0.10),
               ),
               child: IconButton(
                 key: const Key('admin_sign_out_button'),
@@ -756,17 +758,18 @@ class _AdminUsersTab extends StatelessWidget {
                                 vertical: 2,
                               ),
                               decoration: ShapeDecoration(
-                                shape: const StadiumBorder(),
+                                shape: StadiumBorder(
+                                  side: BorderSide(
+                                    color: isElevated
+                                        ? palette.adminAccent
+                                            .withValues(alpha: 0.38)
+                                        : palette.adminGlassBorder,
+                                  ),
+                                ),
                                 color: isElevated
                                     ? palette.adminAccent
                                         .withValues(alpha: 0.16)
                                     : palette.disabled,
-                                side: BorderSide(
-                                  color: isElevated
-                                      ? palette.adminAccent
-                                          .withValues(alpha: 0.38)
-                                      : palette.adminGlassBorder,
-                                ),
                               ),
                               child: Text(
                                 badgeLabel,
