@@ -1,4 +1,7 @@
+import 'package:doctor_care/config/firebase_constants.dart';
 import 'package:doctor_care/models/models.dart';
+import 'package:doctor_care/ui/components/doctor_avatar.dart';
+import 'package:doctor_care/ui/components/liquid_glass.dart';
 import 'package:doctor_care/ui/screens/auth_screen.dart';
 import 'package:doctor_care/ui/theme/doctor_care_theme.dart';
 import 'package:doctor_care/utils/slot_generator.dart';
@@ -6,6 +9,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  group('Firebase constants', () {
+    test('uses exact named Firestore database ID and Web OAuth Client ID', () {
+      expect(
+        kFirestoreDatabaseId,
+        'ai-studio-android-doctorap-a384b20a-e481-4829-940e-f814a4aa418d',
+      );
+      expect(
+        kWebOAuthClientId,
+        '543153933793-c19h8pvbrcs7v7383hp9867d4n413hri.apps.googleusercontent.com',
+      );
+    });
+  });
+
   group('UserModel', () {
     test('recognizes kenjirobenji@gmail.com case-insensitively as supervisor',
         () {
@@ -74,7 +90,6 @@ void main() {
         daysOff: const ['2026-12-14'],
       );
 
-      // Monday 2026-12-07
       final monday = DateTime(2026, 12, 7);
       final bookedKey = AppointmentModel.formatSlotKey(
         DateTime(2026, 12, 7, 9, 30).millisecondsSinceEpoch,
@@ -88,7 +103,6 @@ void main() {
         minLeadTimeMillis: 60 * 60000,
       );
 
-      // Cutoff is 09:15 -> 09:00 excluded by lead time, 09:30 excluded by bookedSlots
       expect(
         slots,
         [
@@ -97,7 +111,6 @@ void main() {
         ],
       );
 
-      // Day off Monday 2026-12-14
       expect(
         SlotGenerator.isSelectableDay(
           doctor,
@@ -105,7 +118,6 @@ void main() {
         ),
         isFalse,
       );
-      // Tuesday has empty schedule
       expect(
         SlotGenerator.isSelectableDay(
           doctor,
@@ -116,8 +128,23 @@ void main() {
     });
   });
 
-  group('AuthScreen widget', () {
-    testWidgets('renders title, CTA button, and error message in light & dark',
+  group('Theme & Widgets', () {
+    test('dark theme uses dark surfaces rather than white backgrounds', () {
+      final dark = DoctorCareTheme.dark();
+      expect(dark.brightness, Brightness.dark);
+      expect(dark.colorScheme.surface, isNot(Colors.white));
+      expect(dark.dialogTheme.backgroundColor, isNot(Colors.white));
+      expect(
+        dark.textTheme.headlineLarge?.fontFamily,
+        DoctorCareTheme.displayFontFamily,
+      );
+      expect(
+        dark.textTheme.bodyMedium?.fontFamily,
+        DoctorCareTheme.bodyFontFamily,
+      );
+    });
+
+    testWidgets('AuthScreen renders title, CTA button, and error in dark mode',
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -136,6 +163,56 @@ void main() {
       expect(find.text('Welcome Back'), findsOneWidget);
       expect(find.text('Sign in with Google'), findsOneWidget);
       expect(find.text('Sample auth error'), findsOneWidget);
+    });
+
+    testWidgets('DoctorAvatar and LiquidGlassBottomNavBar render and handle taps',
+        (tester) async {
+      var tapped = -1;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: DoctorCareTheme.light(),
+          home: Scaffold(
+            body: DoctorCareBackdrop(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const DoctorAvatar(
+                    name: 'Sarah Mansour',
+                    avatarUrl: '',
+                    showStatusDot: true,
+                    isOnline: true,
+                  ),
+                  LiquidGlassBottomNavBar(
+                    destinations: [
+                      GlassNavDestination(
+                        label: 'Home',
+                        selectedIcon: Icons.home_rounded,
+                        unselectedIcon: Icons.home_outlined,
+                        selected: true,
+                        onTap: () => tapped = 0,
+                      ),
+                      GlassNavDestination(
+                        label: 'Appointments',
+                        selectedIcon: Icons.event_note_rounded,
+                        unselectedIcon: Icons.event_note_outlined,
+                        selected: false,
+                        onTap: () => tapped = 1,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('S'), findsOneWidget);
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('Appointments'), findsOneWidget);
+
+      await tester.tap(find.text('Appointments'));
+      expect(tapped, 1);
     });
   });
 }
