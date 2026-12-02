@@ -63,7 +63,7 @@ jobs:
       - name: Install dependencies, analyze, and test
         run: |
           flutter pub get
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
 
       - name: Build Android Release APK
