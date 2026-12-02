@@ -1,4 +1,4 @@
-name: Build and Release Doctor Care (Android)
+name: Build and Release Doctor Care (Flutter Android & Web)
 
 on:
   push:
@@ -25,10 +25,11 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          gradle-version: '9.3.1'
+          channel: 'stable'
+          cache: true
 
       - name: Ensure signing keystore exists
         env:
@@ -47,29 +48,35 @@ jobs:
             fi
           fi
 
-      - name: Restore Firebase config
+      - name: Restore Firebase config if missing
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
-          if [ ! -f app/google-services.json ]; then
+          if [ ! -f android/app/google-services.json ]; then
             if [ -z "$GOOGLE_SERVICES_JSON" ]; then
-              echo "Error: app/google-services.json is missing. Add the GOOGLE_SERVICES_JSON secret in GitHub Settings -> Secrets and variables -> Actions."
+              echo "Error: android/app/google-services.json is missing. Add the GOOGLE_SERVICES_JSON secret in GitHub Settings -> Secrets and variables -> Actions."
               exit 1
             fi
-            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
           fi
+
+      - name: Install dependencies, analyze, and test
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
 
       - name: Build Android Release APK
         run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew :app:assembleRelease --no-daemon
-          else
-            gradle :app:assembleRelease --no-daemon
-          fi
-          cp app/build/outputs/apk/release/app-release.apk DoctorCare-Android.apk
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk DoctorCare-Android.apk
 
-      - name: Compute next semantic version
+      - name: Build Web Release Bundle
+        run: |
+          flutter build web --release
+          (cd build/web && zip -r ../../DoctorCare-Web.zip .)
+
+      - name: Compute and push next semantic version tag
         id: version
         env:
           GH_TOKEN: ${{ github.token }}
@@ -95,6 +102,10 @@ jobs:
           fi
 
           NEW_TAG="v${MAJOR}.${MINOR}.${PATCH}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "$NEW_TAG"
+          git push origin "$NEW_TAG"
           echo "tag=$NEW_TAG" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release
@@ -106,3 +117,4 @@ jobs:
           generate_release_notes: true
           files: |
             DoctorCare-Android.apk
+            DoctorCare-Web.zip
