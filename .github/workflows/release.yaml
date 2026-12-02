@@ -1,0 +1,143 @@
+name: Doctor Care Release
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: doctor-care-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build and publish release packages
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Build Android APK
+        run: flutter build apk --release
+
+      - name: Rename Android APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk DoctorCare-Android.apk
+
+      - name: Build Web app
+        run: flutter build web --release
+
+      - name: Zip Web build
+        run: cd build && zip -qr ../DoctorCare-Web.zip web
+
+      - name: Read associated pull request details
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api \
+            "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" \
+            --jq '.[] | [.title, .body] | join("\n")' \
+            > pr-details.txt || true
+
+      - name: Calculate and push semantic version tag
+        id: version
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+
+          tags = subprocess.check_output(
+              ["git", "tag", "--list", "v*"], text=True
+          ).splitlines()
+
+          valid_tags = []
+          for tag in tags:
+              match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
+              if match:
+                  valid_tags.append((tuple(map(int, match.groups())), tag))
+
+          if valid_tags:
+              (major, minor, patch), latest_tag = max(valid_tags)
+          else:
+              major, minor, patch = 0, 0, 0
+              latest_tag = "v0.0.0"
+
+          commit_message = subprocess.check_output(
+              ["git", "log", "-1", "--format=%B"], text=True
+          )
+          try:
+              with open("pr-details.txt", encoding="utf-8") as file:
+                  pr_details = file.read()
+          except FileNotFoundError:
+              pr_details = ""
+
+          change_text = f"{commit_message}\n{pr_details}"
+
+          is_major = bool(
+              re.search(r"BREAKING CHANGE|!:", change_text, re.IGNORECASE)
+              or re.search(r"\bmajor\b", change_text, re.IGNORECASE)
+          )
+          is_minor = bool(
+              re.search(r"\b(feat|feature|minor)\b", change_text, re.IGNORECASE)
+          )
+
+          if is_major:
+              major += 1
+              minor = 0
+              patch = 0
+          elif is_minor:
+              minor += 1
+              patch = 0
+          else:
+              patch += 1
+
+          new_tag = f"v{major}.{minor}.{patch}"
+          print(f"Latest semantic version: {latest_tag}")
+          print(f"New release version: {new_tag}")
+
+          with open("version.txt", "w", encoding="utf-8") as file:
+              file.write(new_tag)
+          PY
+
+          tag="$(cat version.txt)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "$tag"
+          git push origin "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release with downloadable packages
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Doctor Care ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            DoctorCare-Android.apk
+            DoctorCare-Web.zip
