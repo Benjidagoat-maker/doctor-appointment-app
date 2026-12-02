@@ -3,9 +3,9 @@
     "short_name": "Doctor Care",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0F67FE",
-    "theme_color": "#0F67FE",
-    "description": "Find doctors and book appointments online.",
+    "background_color": "#EFF7F3",
+    "theme_color": "#059669",
+    "description": "Find doctors, view availability, book and manage appointments, and administer clinic schedules.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
