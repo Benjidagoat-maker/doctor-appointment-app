@@ -428,11 +428,12 @@ class _DoctorDetailsScreenState extends State<DoctorDetailsScreen> {
                             children: [
                               Container(
                                 decoration: ShapeDecoration(
-                                  shape: const CircleBorder(),
-                                  color: palette.glassActivePillBg,
-                                  side: BorderSide(
-                                    color: palette.glassActivePillBorder,
+                                  shape: CircleBorder(
+                                    side: BorderSide(
+                                      color: palette.glassActivePillBorder,
+                                    ),
                                   ),
+                                  color: palette.glassActivePillBg,
                                 ),
                                 child: IconButton(
                                   key: const Key('back_button'),

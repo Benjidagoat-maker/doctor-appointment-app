@@ -89,9 +89,10 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(4),
                             decoration: ShapeDecoration(
-                              shape: const StadiumBorder(),
+                              shape: StadiumBorder(
+                                side: BorderSide(color: palette.cardBorder),
+                              ),
                               color: palette.segmentTrack,
-                              side: BorderSide(color: palette.cardBorder),
                             ),
                             child: Row(
                               children: [
@@ -201,11 +202,12 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                               vertical: 6,
                             ),
                             decoration: ShapeDecoration(
-                              shape: const StadiumBorder(),
-                              color: palette.glassActivePillBg,
-                              side: BorderSide(
-                                color: palette.glassActivePillBorder,
+                              shape: StadiumBorder(
+                                side: BorderSide(
+                                  color: palette.glassActivePillBorder,
+                                ),
                               ),
+                              color: palette.glassActivePillBg,
                             ),
                             child: Text(
                               '$upcomingCount upcoming',
