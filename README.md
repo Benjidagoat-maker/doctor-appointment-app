@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🩺 Doctor Care
+<img src="assets/images/img_brand_logo.png" alt="Logo Doctor Care" width="96" height="96">
+
+# Doctor Care
 
 **Votre rendez-vous médical, en quelques secondes.**
 
@@ -75,7 +77,7 @@ Marché visé : les valeurs par défaut du code (fuseau `Africa/Tunis`, devise `
 | Routage par rôle | Patient → `PatientApp`, admin/superviseur → `AdminDashboardScreen` | ✅ |
 | Annuaire en temps réel | Flux Firestore des médecins | ✅ |
 | Recherche + filtres | Nom, spécialité, téléphone ; puces de spécialité | ✅ |
-| Fiche médecin | Profil, adresse du cabinet, calendrier, grille de créneaux | ✅ |
+| Écran de réservation | Médecin, pastilles de dates, grille de créneaux, bandeau de politique d’annulation | ✅ |
 | Génération de créneaux | `SlotGenerator` : planning par jour, jours off, durée, délai minimum d’1 h | ✅ |
 | Réservation atomique | Transaction : rendez-vous + verrou `bookedSlots` créés ensemble | ✅ |
 | Mes rendez-vous | Onglets **Upcoming / Past / Cancelled** | ✅ |
@@ -115,70 +117,90 @@ Marché visé : les valeurs par défaut du code (fuseau `Africa/Tunis`, devise `
 
 ## 2. Captures d’écran
 
-> Aucune capture dédiée n’existe dans le dépôt. Le fichier `public/assets/aistudio/image_994c1117.png` est une capture d’émulateur du tableau de bord admin ; elle affiche une adresse e-mail personnelle et **ne doit pas être réutilisée telle quelle**.
+> Captures réalisées sur un téléphone Android, thème sombre. Les adresses e-mail, noms d’utilisateurs réels et numéros de téléphone ont été **floutés** et la barre d’état rognée avant publication. Les images sont à placer dans le dossier `screenshots/` du dépôt.
 
-### 2.1 Parcours patient
-
-<table>
-  <tr>
-    <td align="center" width="25%"><b>Connexion</b><br><img src="screenshots/01-connexion.png" alt="Écran de connexion Google" width="100%"></td>
-    <td align="center" width="25%"><b>Accueil / annuaire</b><br><img src="screenshots/02-accueil-annuaire.png" alt="Annuaire des médecins" width="100%"></td>
-    <td align="center" width="25%"><b>Recherche + filtres</b><br><img src="screenshots/03-recherche-filtres.png" alt="Recherche et filtres de spécialité" width="100%"></td>
-    <td align="center" width="25%"><b>Fiche médecin</b><br><img src="screenshots/04-fiche-medecin.png" alt="Fiche médecin" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Calendrier + créneaux</b><br><img src="screenshots/05-calendrier-creneaux.png" alt="Calendrier et grille de créneaux" width="100%"></td>
-    <td align="center"><b>Confirmation</b><br><img src="screenshots/06-confirmation-rdv.png" alt="Boîte de dialogue de confirmation" width="100%"></td>
-    <td align="center"><b>Mes rendez-vous</b><br><img src="screenshots/07-mes-rdv.png" alt="Mes rendez-vous : à venir, passés, annulés" width="100%"></td>
-    <td align="center"><b>Annulation</b><br><img src="screenshots/08-annulation-rdv.png" alt="Annulation d’un rendez-vous" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Profil</b><br><img src="screenshots/09-profil.png" alt="Profil patient" width="100%"></td>
-    <td align="center"><b>Mode sombre</b><br><img src="screenshots/10-mode-sombre.png" alt="Interface en mode sombre" width="100%"></td>
-    <td colspan="2"></td>
-  </tr>
-</table>
-
-### 2.2 Parcours administrateur
+### 2.1 Identité visuelle
 
 <table>
   <tr>
-    <td align="center" width="25%"><b>Tableau de bord</b><br><img src="screenshots/11-admin-dashboard.png" alt="Tableau de bord admin" width="100%"></td>
-    <td align="center" width="25%"><b>Utilisateurs</b><br><img src="screenshots/12-admin-utilisateurs.png" alt="Onglet utilisateurs" width="100%"></td>
-    <td align="center" width="25%"><b>Médecins</b><br><img src="screenshots/13-admin-medecins.png" alt="Onglet médecins" width="100%"></td>
-    <td align="center" width="25%"><b>Ajout d’un médecin</b><br><img src="screenshots/14-admin-ajout-medecin.png" alt="Formulaire d’ajout de médecin" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Rendez-vous</b><br><img src="screenshots/15-admin-rdv.png" alt="Onglet rendez-vous" width="100%"></td>
-    <td align="center"><b>Changement de statut</b><br><img src="screenshots/16-admin-statut.png" alt="Menu de changement de statut" width="100%"></td>
-    <td align="center"><b>Reprogrammation</b><br><img src="screenshots/17-admin-reprogrammation.png" alt="Reprogrammation d’un rendez-vous" width="100%"></td>
-    <td align="center"><b>Version Web</b><br><img src="screenshots/18-web-desktop.png" alt="Application en version Web" width="100%"></td>
+    <td align="center"><b>Logo dans l’application</b><br><img src="assets/images/img_brand_logo.png" alt="Logo Doctor Care" width="120"></td>
+    <td align="center"><b>Icône de lancement Android</b><br><img src="screenshots/00-icone-application.png" alt="Icône de l’application sur l’écran d’accueil Android" width="200"></td>
   </tr>
 </table>
 
-### 2.3 Grille Markdown (alternative sans HTML)
+- Thème sombre vert émeraude, cartes en « verre dépoli » (`liquid_glass.dart`), polices **Plus Jakarta Sans** et **Inter**.
+- Deux logos coexistent : une croix blanche sur fond turquoise (écran de connexion, `assets/images/img_brand_logo.png`) et une icône cœur + rythme cardiaque + stéthoscope (lanceur Android). À harmoniser `[À confirmer]`.
+
+### 2.2 Parcours patient
+
+<table>
+  <tr>
+    <td align="center" width="25%"><b>Connexion</b><br><img src="screenshots/01-connexion.png" alt="Écran de bienvenue avec bouton Sign in with Google" width="100%"></td>
+    <td align="center" width="25%"><b>Choix du compte Google</b><br><img src="screenshots/02-choix-compte-google.png" alt="Sélecteur de compte Google" width="100%"></td>
+    <td align="center" width="25%"><b>Accueil / annuaire</b><br><img src="screenshots/03-accueil-annuaire.png" alt="Find your doctor : recherche, filtres et liste de médecins" width="100%"></td>
+    <td align="center" width="25%"><b>Date et créneau</b><br><img src="screenshots/04-reservation-creneaux.png" alt="Book appointment : choix du jour et du créneau" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><b>Confirmation</b><br><img src="screenshots/05-confirmation-rdv.png" alt="Boîte Confirm appointment avec motif optionnel" width="100%"></td>
+    <td align="center" width="25%"><b>Mes rendez-vous <i>(à fournir)</i></b><br><img src="screenshots/13-mes-rdv.png" alt="Onglets Upcoming, Past, Cancelled" width="100%"></td>
+    <td align="center" width="25%"><b>Annulation <i>(à fournir)</i></b><br><img src="screenshots/14-annulation-rdv.png" alt="Annulation d’un rendez-vous" width="100%"></td>
+    <td align="center" width="25%"><b>Profil <i>(à fournir)</i></b><br><img src="screenshots/15-profil.png" alt="Profil patient" width="100%"></td>
+  </tr>
+</table>
+
+### 2.3 Parcours administrateur / superviseur
+
+<table>
+  <tr>
+    <td align="center" width="25%"><b>Tableau de bord · Users</b><br><img src="screenshots/06-admin-utilisateurs.png" alt="Statistiques et liste des utilisateurs avec rôles" width="100%"></td>
+    <td align="center" width="25%"><b>Retrait des droits admin</b><br><img src="screenshots/07-admin-retrait-droits.png" alt="Boîte Remove Admin Access" width="100%"></td>
+    <td align="center" width="25%"><b>Ajout d’un admin</b><br><img src="screenshots/08-admin-ajout-admin.png" alt="Boîte Add Admin avec liste des utilisateurs" width="100%"></td>
+    <td align="center" width="25%"><b>Onglet Doctors</b><br><img src="screenshots/09-admin-medecins.png" alt="Liste des médecins avec activation et suppression" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><b>Ajout d’un médecin</b><br><img src="screenshots/10-admin-ajout-medecin.png" alt="Formulaire Add New Doctor" width="100%"></td>
+    <td align="center" width="25%"><b>Onglet Appointments</b><br><img src="screenshots/11-admin-rendez-vous.png" alt="Rendez-vous avec filtres de statut et actions" width="100%"></td>
+    <td align="center" width="25%"><b>Création d’un rendez-vous</b><br><img src="screenshots/12-admin-creation-rdv.png" alt="Boîte Schedule Appointment" width="100%"></td>
+    <td align="center" width="25%"><b>Changement de statut <i>(à fournir)</i></b><br><img src="screenshots/20-admin-statut.png" alt="Menu de statut" width="100%"></td>
+  </tr>
+</table>
+
+### 2.4 Grille Markdown (alternative sans HTML)
 
 | Écran | Aperçu |
 |---|---|
 | Connexion | ![Connexion](screenshots/01-connexion.png) |
-| Accueil / annuaire | ![Accueil](screenshots/02-accueil-annuaire.png) |
-| Fiche médecin | ![Fiche médecin](screenshots/04-fiche-medecin.png) |
-| Mes rendez-vous | ![Mes rendez-vous](screenshots/07-mes-rdv.png) |
-| Tableau de bord admin | ![Tableau de bord admin](screenshots/11-admin-dashboard.png) |
+| Accueil / annuaire | ![Accueil / annuaire](screenshots/03-accueil-annuaire.png) |
+| Date et créneau | ![Date et créneau](screenshots/04-reservation-creneaux.png) |
+| Tableau de bord admin | ![Tableau de bord admin](screenshots/06-admin-utilisateurs.png) |
 
-> Le tableau HTML ci-dessus s’adapte à la largeur de l’écran sur GitHub. Si GitHub réduit trop les images sur mobile, utiliser 2 colonnes au lieu de 4.
+> Sur mobile, GitHub réduit les images d’un tableau à 4 colonnes : utiliser 2 colonnes si la lisibilité est insuffisante.
 
-### 2.4 Guide rapide de capture
+### 2.5 Captures encore manquantes
 
-1. **Données de démonstration** : créer 4 à 6 médecins fictifs (spécialités variées) et 2 comptes Google de test. Ne jamais utiliser de vrais noms, e-mails ou téléphones de patients.
-2. **Android** : lancer un émulateur Pixel (1080 × 2400), `flutter run`, puis `adb exec-out screencap -p > screenshots/xx.png` (ou le bouton caméra de l’émulateur).
-3. **Web** : `flutter run -d chrome`, DevTools → mode appareil (390 × 844 pour mobile, 1440 × 900 pour desktop), capture d’écran de la zone.
-4. **Mode sombre** : basculer le thème du système puis recapturer les écrans clés.
-5. **Format** : PNG, largeur 1080 px maximum, < 400 Ko (compresser avec `pngquant` ou Squoosh).
-6. **Nommage** : `NN-nom-ecran.png`, en minuscules, sans accent ni espace, dans `screenshots/`.
-7. **Anonymisation** : masquer l’adresse e-mail, la barre de notifications et toute donnée personnelle.
+| Fichier prévu | Écran | Pourquoi |
+|---|---|---|
+| `13-mes-rdv.png` | Mes rendez-vous (**Upcoming**, avec ≥ 1 rendez-vous) | Cœur du parcours patient |
+| `14-annulation-rdv.png` | Boîte **Cancel appointment** | Règle des 48 h |
+| `19-erreur-annulation-48h.png` | Message de refus < 48 h | Preuve de la règle serveur |
+| `15-profil.png` | Onglet **Profile** | Écran non vu |
+| `16-recherche-filtres.png` | Recherche saisie + puce active | Montre le filtrage |
+| `17-mode-clair.png` | Thème clair | Seul le thème sombre est documenté |
+| `18-web-desktop.png` | Version Web 1440 × 900 | Cible Web |
+| `20-admin-statut.png` | Menu Confirm / Mark Completed / Cancel / Mark No-show | Cycle de vie admin |
+| `21-admin-reprogrammation.png` | Reprogrammation d’un rendez-vous | Fonction admin |
 
-La liste complète et cochable figure en [section 9.4](#94-checklist-des-captures-décran).
+### 2.6 Guide rapide de capture
+
+1. **Données de démonstration** : créer 4 à 6 médecins **fictifs** (prénoms et noms inventés, numéros fictifs) et 2 comptes Google de test. Ne jamais publier d’e-mails ou de noms de vraies personnes.
+2. **Android** : `flutter run`, puis `adb exec-out screencap -p > screenshots/xx.png` (ou captures natives du téléphone).
+3. **Web** : `flutter run -d chrome`, DevTools → mode appareil (390 × 844 mobile, 1440 × 900 desktop).
+4. **Thèmes** : refaire les écrans clés en mode clair et en mode sombre.
+5. **Format** : PNG, largeur 640 à 1080 px, < 400 Ko (`pngquant` ou Squoosh).
+6. **Nommage** : `NN-nom-ecran.png`, minuscules, sans accent ni espace.
+7. **Anonymisation** : rogner la barre d’état (heure, notifications), flouter e-mails, noms réels et téléphones, et ne pas montrer l’écran d’accueil du téléphone ni le sélecteur de comptes Google sans floutage.
+
+La liste cochable figure en [section 9.4](#94-checklist-des-captures-décran).
 
 ---
 
@@ -318,7 +340,7 @@ Le workflow publie, à chaque push sur `master`, `DoctorCare-Android.apk` et `Do
 
 À configurer avant livraison :
 
-- **Patient de démo** : un compte Google de test (`[À fournir]`). Le profil `role: user` est créé automatiquement à la première connexion.
+- **Patient de démo** : un compte Google de test (`[À fournir]`). Sur la capture de connexion, l’application a déjà été testée avec plusieurs comptes réels : utiliser des comptes dédiés à la démonstration. Le profil `role: user` est créé automatiquement à la première connexion.
 - **Administrateur de démo** : un second compte Google de test dont l’UID est ajouté dans la collection `/admins/{uid}` (via le superviseur ou la console Firebase).
 - Les identifiants de démonstration ne doivent **pas** figurer dans le dépôt public : les transmettre dans le document de livraison ou via un gestionnaire de secrets.
 - **Données initiales** : aucun script de seed n’a été trouvé `[À vérifier]` ; ajouter les médecins via l’onglet **Doctors** du tableau de bord.
@@ -328,11 +350,11 @@ Le workflow publie, à chaque push sur `master`, `DoctorCare-Android.apk` et `Do
 **Réserver un rendez-vous**
 
 1. Ouvrir l’application et utiliser le bouton de connexion Google.
-2. Sur **Home**, rechercher un médecin (nom, spécialité ou téléphone) ou utiliser les puces de spécialité.
-3. Ouvrir la fiche du médecin.
-4. Choisir un jour sélectionnable dans le calendrier (les jours de congé et jours sans horaires sont exclus).
-5. Choisir un créneau libre dans la grille (créneaux passés, à moins d’1 h, ou déjà réservés non proposés).
-6. Vérifier le récapitulatif **Confirm appointment** (médecin, spécialité, adresse), puis **Confirm**.
+2. Sur **Home** (« Find your doctor », avec le nombre de médecins disponibles), rechercher un médecin (nom, spécialité ou téléphone) ou utiliser les puces de spécialité.
+3. Appuyer sur **Book** : l’écran **Book appointment** s’ouvre.
+4. Choisir un jour parmi les pastilles de date (les jours de congé et jours sans horaires sont exclus).
+5. Choisir un créneau libre dans la grille de 3 colonnes (créneaux passés, à moins d’1 h, ou déjà réservés non proposés). Un bandeau rappelle : « Instantly confirmed. Free cancellation up to 48 hours before. »
+6. Appuyer sur **Confirm appointment**, vérifier le récapitulatif (médecin, spécialité, date et heure), ajouter si besoin un motif de visite optionnel, puis **Confirm**.
 7. Le rendez-vous est **confirmé immédiatement** : aucune validation manuelle du médecin.
 
 **Consulter ses rendez-vous**
@@ -353,9 +375,9 @@ Le workflow publie, à chaque push sur `master`, `DoctorCare-Android.apk` et `Do
 
 1. Se connecter avec un compte admin (ou le compte superviseur) : l’application ouvre directement le tableau de bord.
 2. Consulter les compteurs : **Total Users, Online Live, Doctors, Appts**.
-3. Onglet **Users** : liste des utilisateurs, présence en ligne, rôle. La délégation admin (**Make Admin / Revoke**) est réservée au superviseur `[À vérifier : un message de l’interface indique que les rôles admin se gèrent aussi dans la console Firebase, collection /admins]`.
-4. Onglet **Doctors** : ajouter un médecin (**Add Doctor to Category**), activer/désactiver sa disponibilité, le supprimer ; filtrer par spécialité.
-5. Onglet **Appointments** : filtrer par statut (**All, Confirmed, Completed, Cancelled, No_show**), créer un rendez-vous pour un patient, changer le statut (**Confirm, Mark Completed, Cancel Appointment, Mark No-show**), reprogrammer ou supprimer.
+3. Onglet **Users** : liste des utilisateurs, présence en ligne, rôle. La délégation admin est réservée au superviseur : bouton **Make Admin** / **Revoke** sur chaque ligne, ou bouton flottant **Add Admin** (saisie de l’e-mail ou choix dans la liste *Registered Users*), avec confirmation **Remove Admin Access** pour le retrait. Un message de l’application évoque aussi la gestion des admins dans la console Firebase (collection `/admins`) : les deux voies coexistent `[À vérifier]`.
+4. Onglet **Doctors** : ajouter un médecin avec **Add Doctor** (nom, spécialité, téléphone, années d’expérience, biographie, URL d’avatar ; le formulaire ne propose ni horaires ni tarif, donc le planning par défaut s’applique `[À vérifier]`), activer/désactiver sa disponibilité avec l’interrupteur, le supprimer ; filtrer par spécialité.
+5. Onglet **Appointments** : filtrer par statut (**All, Confirmed, Completed, Cancelled, No_show**), créer un rendez-vous via le bouton **New Appt** (nom et e-mail du patient saisis librement, médecin, date, créneau, motif optionnel), changer le statut (**Confirm, Mark Completed, Cancel Appointment, Mark No-show**), reprogrammer ou supprimer.
 
 ### 4.4 Langue de l’interface
 
@@ -532,7 +554,7 @@ stateDiagram-v2
 **Superviseur**
 
 - Toutes les fonctions administrateur ✅
-- Délégation et révocation des droits admin 🟡 `[À vérifier]`
+- Délégation et révocation des droits admin ✅ (**Make Admin**, **Revoke**, **Add Admin** par e-mail ou liste d’utilisateurs enregistrés)
 
 ### 6.2 Cycle de vie des rendez-vous
 
@@ -671,7 +693,7 @@ Priorités : `Must` (indispensable) · `Should` (important) · `Could` (souhaita
 | FR-14 | Voir les jours et créneaux disponibles (planning, jours off, délai minimum 1 h) | `Must` | ✅ |
 | FR-15 | Réserver un créneau sans double réservation possible | `Must` | ✅ |
 | FR-16 | Confirmer automatiquement le rendez-vous | `Must` | ✅ |
-| FR-17 | Saisir un motif de visite (≤ 500 caractères) | `Should` | 🟡 `[À vérifier]` champ visible dans l’UI |
+| FR-17 | Saisir un motif de visite optionnel (≤ 500 caractères) | `Should` | ✅ champ « Reason for visit (optional) » |
 | FR-18 | Lister mes rendez-vous : à venir, passés, annulés | `Must` | ✅ |
 | FR-19 | Annuler un rendez-vous au moins 48 h à l’avance | `Must` | ✅ |
 | FR-20 | Reprogrammer mon rendez-vous | `Could` | 🗓️ |
@@ -703,7 +725,7 @@ Priorités : `Must` (indispensable) · `Should` (important) · `Could` (souhaita
 | FR-48 | Reprogrammer un rendez-vous | `Should` | ✅ |
 | FR-49 | Supprimer un rendez-vous | `Should` | ✅ |
 | FR-50 | Filtrer médecins (spécialité) et rendez-vous (statut) | `Should` | ✅ |
-| FR-51 | Déléguer / révoquer les droits admin (superviseur) | `Must` | 🟡 `[À vérifier]` |
+| FR-51 | Déléguer / révoquer les droits admin (superviseur) | `Must` | ✅ boutons Make Admin / Revoke, **Add Admin**, **Remove Admin Access** |
 | FR-52 | Journal d’audit des actions admin | `Could` | 💡 |
 | FR-53 | Export CSV des rendez-vous | `Could` | 💡 |
 
@@ -842,42 +864,45 @@ Priorités : `Must` (indispensable) · `Should` (important) · `Could` (souhaita
 
 ### 9.4 Checklist des captures d’écran
 
-Cocher au fur et à mesure. Fichiers à placer dans `screenshots/`.
+Fichiers dans `screenshots/`. ✅ = fournie (floutée) · ☐ = à fournir.
 
 **Parcours patient**
 
-- [ ] `01-connexion.png` — écran de connexion Google (mobile)
-- [ ] `02-accueil-annuaire.png` — liste de médecins (≥ 4 médecins fictifs)
-- [ ] `03-recherche-filtres.png` — recherche saisie + puce de spécialité active
-- [ ] `04-fiche-medecin.png` — fiche complète (bio, adresse, planning)
-- [ ] `05-calendrier-creneaux.png` — jour sélectionné + grille de créneaux
-- [ ] `06-confirmation-rdv.png` — boîte « Confirm appointment »
-- [ ] `07-mes-rdv.png` — onglet **Upcoming** avec au moins 1 rendez-vous
-- [ ] `08-annulation-rdv.png` — boîte « Cancel appointment »
-- [ ] `09-profil.png` — profil (e-mail masqué)
-- [ ] `10-mode-sombre.png` — écran d’accueil en mode sombre
-- [ ] `19-rdv-annules.png` — onglet **Cancelled**
-- [ ] `20-erreur-annulation-48h.png` — message de refus < 48 h
+- [x] `00-icone-application.png` — icône sur l’écran d’accueil Android
+- [x] `01-connexion.png` — écran « Welcome Back »
+- [x] `02-choix-compte-google.png` — sélecteur de compte Google (floutée)
+- [x] `03-accueil-annuaire.png` — « Find your doctor » : recherche, filtres, liste
+- [x] `04-reservation-creneaux.png` — date et créneau sélectionnés
+- [x] `05-confirmation-rdv.png` — boîte « Confirm appointment »
+- [ ] `13-mes-rdv.png` — onglet **Upcoming** avec au moins 1 rendez-vous
+- [ ] `14-annulation-rdv.png` — boîte « Cancel appointment »
+- [ ] `19-erreur-annulation-48h.png` — refus d’annulation < 48 h
+- [ ] `15-profil.png` — onglet **Profile**
+- [ ] `16-recherche-filtres.png` — recherche saisie + puce de spécialité active
+- [ ] `17-mode-clair.png` — accueil en thème clair
+- [ ] `22-rdv-passes-annules.png` — onglets **Past** et **Cancelled**
 
 **Parcours administrateur**
 
-- [ ] `11-admin-dashboard.png` — compteurs (Total Users, Online Live, Doctors, Appts)
-- [ ] `12-admin-utilisateurs.png` — onglet **Users** (e-mails masqués)
-- [ ] `13-admin-medecins.png` — onglet **Doctors**
-- [ ] `14-admin-ajout-medecin.png` — formulaire d’ajout
-- [ ] `15-admin-rdv.png` — onglet **Appointments** avec filtres de statut
-- [ ] `16-admin-statut.png` — menu Confirm / Mark Completed / Cancel / Mark No-show
-- [ ] `17-admin-reprogrammation.png` — reprogrammation
+- [x] `06-admin-utilisateurs.png` — compteurs + onglet **Users** (floutée)
+- [x] `07-admin-retrait-droits.png` — « Remove Admin Access » (floutée)
+- [x] `08-admin-ajout-admin.png` — « Add Admin » (floutée)
+- [x] `09-admin-medecins.png` — onglet **Doctors**
+- [x] `10-admin-ajout-medecin.png` — « Add New Doctor »
+- [x] `11-admin-rendez-vous.png` — onglet **Appointments** + filtres
+- [x] `12-admin-creation-rdv.png` — « Schedule Appointment »
+- [ ] `20-admin-statut.png` — menu Confirm / Mark Completed / Cancel / Mark No-show
+- [ ] `21-admin-reprogrammation.png` — reprogrammation
 
 **Web et divers**
 
 - [ ] `18-web-desktop.png` — version Web 1440 × 900
-- [ ] `21-web-mobile.png` — version Web 390 × 844
-- [ ] `22-architecture.png` — export du diagramme Mermaid (pour les slides)
-- [ ] `23-ci-release.png` — exécution du workflow GitHub Actions
-- [ ] `24-regles-tests.png` — tests de règles Firestore au vert
+- [ ] `23-web-mobile.png` — version Web 390 × 844
+- [ ] `24-architecture.png` — export du diagramme Mermaid (slides)
+- [ ] `25-ci-release.png` — exécution du workflow GitHub Actions
+- [ ] `26-regles-tests.png` — tests de règles Firestore au vert
 
-**Contrôle qualité avant publication** : aucune donnée réelle · e-mails masqués · même appareil et même thème par série · PNG < 400 Ko · texte alternatif renseigné dans le README.
+**Contrôle qualité avant publication** : aucune donnée réelle · e-mails, noms et téléphones masqués · barre d’état rognée · même appareil et même thème par série · PNG < 400 Ko · texte alternatif renseigné.
 
 ### 9.5 Slogans
 
@@ -918,13 +943,13 @@ Doctor Care est un outil de prise de rendez-vous. Il ne fournit aucun avis médi
 
 ### 11.1 Captures d’écran manquantes
 
-Aucune capture exploitable n’est présente (la seule image du dépôt contient un e-mail personnel). Fournir les **24 captures** listées en [section 9.4](#94-checklist-des-captures-décran), et en priorité : `01`, `02`, `04`, `05`, `07`, `11`, `13`, `15`, `10`, `18`.
+13 captures Android ont été fournies (dont l’icône) et sont intégrées après floutage. Il manque encore **13 captures** (voir [section 9.4](#94-checklist-des-captures-décran)) : en priorité `13` (Mes rendez-vous), `14` (annulation), `19` (refus < 48 h), `15` (profil), `17` (thème clair) et `18` (Web). Les originaux fournis contiennent des e-mails et noms de tiers : ne pas les publier tels quels.
 
 ### 11.2 Identifiants et comptes
 
 | Élément | État |
 |---|---|
-| Compte Google **patient** de démonstration | `[À fournir]` |
+| Compte Google **patient** de démonstration | `[À fournir]` (les comptes vus sur les captures sont des comptes réels) |
 | Compte Google **administrateur** de démonstration (UID à ajouter dans `/admins`) | `[À fournir]` |
 | Compte **superviseur** (e-mail actuellement codé en dur) | `[À confirmer]` |
 | Compte médecin de démonstration | Sans objet tant que le rôle n’existe pas |
@@ -963,10 +988,14 @@ Aucune capture exploitable n’est présente (la seule image du dépôt contient
 - [ ] **Releases** : confirmer qu’une release publique valide existe avant d’afficher les liens de téléchargement.
 - [ ] **Maquette HTML** (`public/assets/aistudio/`) : conserver, déplacer vers `docs/design/`, ou ajouter `linguist-generated`.
 - [ ] **Capture d’émulateur** (`image_994c1117.png`) : supprimer ou anonymiser (e-mail visible).
+- [ ] **Captures originales (WhatsApp)** : ne pas les committer ; utiliser uniquement les versions floutées.
 - [ ] **Fichiers de configuration Firebase** versionnés : confirmer l’intention de les garder publics.
 - [ ] **Cloud Functions** : `functions/` vide à supprimer ou à développer.
 - [ ] **Commande des tests de règles** : ajouter un `package.json` avec dépendances et script `npm test`.
-- [ ] **Gestion des admins** : confirmer si la délégation se fait dans l’application ou uniquement dans la console Firebase.
+- [ ] **Gestion des admins** : la délégation existe dans l’application ; confirmer si la console Firebase reste une voie supportée.
+- [ ] **Données de démonstration** : remplacer les médecins de test (noms en minuscules, proches de vrais utilisateurs) et les comptes réels par des données fictives.
+- [ ] **Logo** : choisir entre la croix blanche (écran de connexion) et l’icône cœur + stéthoscope (lanceur) et harmoniser.
+- [ ] **Formulaire médecin** : ajouter horaires, jours off et tarif (absents du formulaire actuel).
 - [ ] **Édition d’un médecin existant** : confirmer la priorité (règles prêtes, logique absente).
 - [ ] **Fuseau horaire** : confirmer si les créneaux doivent suivre le fuseau du médecin ou celui de l’appareil.
 - [ ] **Durcissement** : règle de lecture des `bookedSlots` et adresse du superviseur.
